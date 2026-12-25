@@ -1,0 +1,59 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.config.name }}
+    runs-on: ${{ matrix.config.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - name: Windows
+            os: windows-latest
+            target: Win64
+          - name: macOS
+            os: macos-latest
+            target: MacOS
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Mod
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          sdk: latest
+          target: ${{ matrix.config.target }}
+          combine: true
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.config.name }}
+          path: ${{ steps.build.outputs.build-output }}
+
+  combine:
+    name: Combine .geode package
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Combine .geode files
+        uses: geode-sdk/build-geode-mod/combine@main
+        id: combine
+        with:
+          directory: artifacts
+
+      - name: Upload final .geode
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctrl-pause-zoom-geode
+          path: ${{ steps.combine.outputs.output-path }}
