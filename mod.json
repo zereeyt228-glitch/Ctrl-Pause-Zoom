@@ -1,0 +1,65 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"mac": "2.2091"
+	},
+	"id": "custom.ctrl-pause-zoom",
+	"name": "Ctrl Pause Zoom",
+	"version": "1.0.0",
+	"developer": "Custom",
+	"description": "Hold Ctrl and scroll in the pause menu to zoom the game view and automatically hide the pause menu.",
+	"dependencies": {
+		"geode.node-ids": {
+			"version": ">=v1.25.1",
+			"importance": "optional"
+		}
+	},
+	"tags": [
+		"enhancement",
+		"interface",
+		"offline",
+		"utility"
+	],
+	"settings": {
+		"zoom-sensitivity": {
+			"name": "Zoom Sensitivity",
+			"description": "How fast the camera zooms in and out per scroll tick.",
+			"type": "float",
+			"default": 0.15,
+			"min": 0.02,
+			"max": 0.6,
+			"control": {
+				"slider": true
+			}
+		},
+		"min-zoom": {
+			"name": "Min Zoom",
+			"description": "Minimum zoom scale (1.0 = normal view).",
+			"type": "float",
+			"default": 1.0,
+			"min": 0.5,
+			"max": 1.0
+		},
+		"max-zoom": {
+			"name": "Max Zoom",
+			"description": "Maximum zoom scale.",
+			"type": "float",
+			"default": 12.0,
+			"min": 2.0,
+			"max": 30.0
+		},
+		"show-menu-on-zoom-out": {
+			"name": "Show Menu on Zoom Out",
+			"description": "Automatically show the pause menu again when zoomed back out to 1.0x.",
+			"type": "bool",
+			"default": true
+		},
+		"allow-left-drag-pan": {
+			"name": "Left-Click Drag When Hidden",
+			"description": "Allow panning the camera with Left Mouse Button while the pause menu is hidden (in addition to Middle Mouse).",
+			"type": "bool",
+			"default": true
+		}
+	}
+}
